@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS Subsystems - Opening Google Chrome</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/tabs.css">
+  <link rel="stylesheet" href="css/scene.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/overlays.css">
+</head>
+<body class="tab-active-overview">
+  <header class="site-header">
+    <h1>OS Subsystems: Opening Google Chrome</h1>
+    <p class="subtitle">An interactive guide to what happens inside your computer</p>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="Subsystem tabs">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="overview" aria-controls="panel-overview" id="tab-overview" tabindex="0">Overview</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="device" aria-controls="panel-device" id="tab-device" tabindex="-1">Device Manager</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="file" aria-controls="panel-file" id="tab-file" tabindex="-1">File Manager</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="memory" aria-controls="panel-memory" id="tab-memory" tabindex="-1">Memory Manager</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="process" aria-controls="panel-process" id="tab-process" tabindex="-1">Process Manager</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="processor" aria-controls="panel-processor" id="tab-processor" tabindex="-1">Processor</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="flow" aria-controls="panel-flow" id="tab-flow" tabindex="-1">Full Flow</button>
+  </nav>
+
+  <main class="main-container">
+    <div class="scene-wrapper">
+      <svg id="scene" viewBox="20 30 900 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scene-title scene-desc">
+        <title id="scene-title">Computer System Diagram</title>
+        <desc id="scene-desc">A diagram showing a desktop computer with two monitors, a mouse, and internal components including SSD, RAM, and CPU.</desc>
+
+        <defs>
+          <marker id="arrow-device" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="#F59E0B"/>
+          </marker>
+          <marker id="arrow-file" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="#10B981"/>
+          </marker>
+          <marker id="arrow-memory" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="#3B82F6"/>
+          </marker>
+          <marker id="arrow-process" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="#8B5CF6"/>
+          </marker>
+          <marker id="arrow-processor" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="#EF4444"/>
+          </marker>
+          <marker id="arrow-flow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="#14B8A6"/>
+          </marker>
+        </defs>
+
+        <g id="left-monitor" data-subsystem="overview device file flow">
+          <rect x="60" y="60" width="300" height="220" rx="8" class="monitor-frame"/>
+          <rect x="70" y="70" width="280" height="195" class="monitor-screen"/>
+          <rect x="170" y="280" width="40" height="30" class="monitor-stand"/>
+          <rect x="140" y="305" width="100" height="8" rx="4" class="monitor-base"/>
+          <g id="desktop-chrome-icon" class="desktop-icon" role="button" aria-label="Play the full Chrome launch flow" tabindex="0">
+            <rect x="184" y="124" width="52" height="52" rx="12" class="desktop-icon-hitbox"/>
+            <image href="assets/google_chrome_icon.webp" x="188" y="128" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>
+          </g>
+          <text x="210" y="185" text-anchor="middle" class="icon-label">Chrome</text>
+        </g>
+
+        <g id="right-monitor" data-subsystem="overview process processor flow">
+          <rect x="410" y="60" width="300" height="220" rx="8" class="monitor-frame"/>
+          <rect x="420" y="70" width="280" height="195" class="monitor-screen"/>
+          <rect x="530" y="280" width="40" height="30" class="monitor-stand"/>
+          <rect x="500" y="305" width="100" height="8" rx="4" class="monitor-base"/>
+          <rect id="chrome-window" x="430" y="80" width="260" height="175" rx="4" fill="#fff" stroke="#ddd"/>
+          <rect x="430" y="80" width="260" height="28" rx="4" fill="#e8eaed"/>
+          <circle cx="445" cy="94" r="5" fill="#EF4444"/>
+          <circle cx="460" cy="94" r="5" fill="#FBBC05"/>
+          <circle cx="475" cy="94" r="5" fill="#34A853"/>
+          <rect x="490" y="88" width="150" height="12" rx="6" fill="#fff" stroke="#ddd"/>
+          <text x="560" y="170" text-anchor="middle" class="browser-text">Chrome Running</text>
+        </g>
+
+        <g id="mouse" data-subsystem="overview device flow">
+          <ellipse cx="800" cy="300" rx="30" ry="45" fill="#e2e8f0" stroke="#64748B" stroke-width="2"/>
+          <line x1="800" y1="260" x2="800" y2="290" stroke="#94a3b8" stroke-width="1.5"/>
+          <ellipse cx="800" cy="270" rx="8" ry="12" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+          <circle id="click-ring" cx="800" cy="270" r="16" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 2" class="click-ring"/>
+        </g>
+
+        <g id="mouse-cable" data-subsystem="overview device flow">
+          <path d="M800,345 C800,380 750,400 600,420" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
+        </g>
+
+        <g id="system-unit" data-subsystem="overview device file memory process processor flow">
+          <rect x="100" y="420" width="700" height="260" rx="12" class="case-frame"/>
+          <text x="450" y="450" text-anchor="middle" class="case-label">System Unit (Internal)</text>
+        </g>
+
+        <g id="ssd" data-subsystem="file memory flow">
+          <rect x="140" y="480" width="160" height="80" rx="6" class="component-ssd"/>
+          <text x="220" y="510" text-anchor="middle" class="component-label">SSD</text>
+          <text x="220" y="535" text-anchor="middle" class="component-sublabel">Storage</text>
+          <rect x="155" y="545" width="130" height="8" rx="2" fill="#065f46" opacity="0.4"/>
+          <rect x="155" y="545" width="80" height="8" rx="2" fill="#10B981" opacity="0.7"/>
+        </g>
+
+        <g id="ram" data-subsystem="memory process flow">
+          <rect x="360" y="480" width="180" height="80" rx="6" class="component-ram"/>
+          <text x="450" y="510" text-anchor="middle" class="component-label">RAM</text>
+          <text x="450" y="535" text-anchor="middle" class="component-sublabel">Memory</text>
+          <rect x="375" y="548" width="20" height="6" rx="1" fill="#3B82F6" opacity="0.5"/>
+          <rect x="400" y="548" width="20" height="6" rx="1" fill="#3B82F6" opacity="0.5"/>
+          <rect x="425" y="548" width="20" height="6" rx="1" fill="#3B82F6" opacity="0.7"/>
+          <rect x="450" y="548" width="20" height="6" rx="1" fill="#3B82F6" opacity="0.3"/>
+          <rect x="475" y="548" width="20" height="6" rx="1" fill="#3B82F6" opacity="0.3"/>
+          <rect x="500" y="548" width="20" height="6" rx="1" fill="#3B82F6" opacity="0.2"/>
+        </g>
+
+        <g id="cpu" data-subsystem="processor process flow">
+          <rect x="600" y="480" width="160" height="80" rx="6" class="component-cpu"/>
+          <text x="680" y="510" text-anchor="middle" class="component-label">CPU</text>
+          <text x="680" y="535" text-anchor="middle" class="component-sublabel">Processor</text>
+          <rect x="620" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="630" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="640" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="650" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="660" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="670" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="680" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="690" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="700" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="710" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="720" y="555" width="4" height="8" fill="#fca5a5"/>
+          <rect x="730" y="555" width="4" height="8" fill="#fca5a5"/>
+        </g>
+
+        <g id="bus-lines" data-subsystem="memory processor flow">
+          <path d="M300,520 L360,520" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 3" class="bus-ssd-ram"/>
+          <path d="M540,520 L600,520" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 3" class="bus-ram-cpu"/>
+        </g>
+
+        <g id="os-layer" data-subsystem="device file memory process processor flow">
+          <rect x="140" y="600" width="620" height="60" rx="8" class="os-box"/>
+          <text x="450" y="625" text-anchor="middle" class="os-label">Operating System</text>
+          <text x="200" y="645" text-anchor="middle" class="os-sub">Device Mgr</text>
+          <text x="320" y="645" text-anchor="middle" class="os-sub">File Mgr</text>
+          <text x="440" y="645" text-anchor="middle" class="os-sub">Memory Mgr</text>
+          <text x="560" y="645" text-anchor="middle" class="os-sub">Process Mgr</text>
+          <text x="680" y="645" text-anchor="middle" class="os-sub">Processor</text>
+        </g>
+
+        <g id="arrows-device" data-subsystem="device" class="arrow-group">
+          <path d="M770,300 C720,300 680,350 600,420 L450,600" fill="none" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrow-device)" class="arrow-path"/>
+          <path d="M600,420 L450,600" fill="none" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrow-device)" class="arrow-path"/>
+        </g>
+
+        <g id="arrows-file" data-subsystem="file" class="arrow-group">
+          <path d="M220,560 L220,600" fill="none" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrow-file)" class="arrow-path"/>
+        </g>
+
+        <g id="arrows-memory" data-subsystem="memory" class="arrow-group">
+          <path d="M300,520 L360,520" fill="none" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#arrow-memory)" class="arrow-path"/>
+          <path d="M450,560 L450,600" fill="none" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#arrow-memory)" class="arrow-path"/>
+        </g>
+
+        <g id="arrows-process" data-subsystem="process" class="arrow-group">
+          <path d="M450,600 L450,560" fill="none" stroke="#8B5CF6" stroke-width="2.5" marker-end="url(#arrow-process)" class="arrow-path"/>
+          <path d="M540,520 L600,520" fill="none" stroke="#8B5CF6" stroke-width="2.5" marker-end="url(#arrow-process)" class="arrow-path"/>
+        </g>
+
+        <g id="arrows-processor" data-subsystem="processor" class="arrow-group">
+          <path d="M540,520 L600,520" fill="none" stroke="#EF4444" stroke-width="2.5" marker-end="url(#arrow-processor)" class="arrow-path"/>
+          <path d="M680,480 C680,400 600,350 560,265" fill="none" stroke="#EF4444" stroke-width="2.5" marker-end="url(#arrow-processor)" class="arrow-path"/>
+        </g>
+
+        <g id="arrows-flow" data-subsystem="flow" class="arrow-group">
+          <path id="flow-path-1" d="M770,300 C720,300 680,350 600,420 L450,600" fill="none" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow-flow)" class="arrow-path flow-arrow"/>
+          <path id="flow-path-2" d="M220,560 L220,600" fill="none" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow-flow)" class="arrow-path flow-arrow"/>
+          <path id="flow-path-3" d="M300,520 L360,520" fill="none" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow-flow)" class="arrow-path flow-arrow"/>
+          <path id="flow-path-4" d="M450,560 L450,600" fill="none" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow-flow)" class="arrow-path flow-arrow"/>
+          <path id="flow-path-5" d="M450,600 L540,520" fill="none" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow-flow)" class="arrow-path flow-arrow"/>
+          <path id="flow-path-6" d="M540,520 L600,520" fill="none" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow-flow)" class="arrow-path flow-arrow"/>
+          <path id="flow-path-7" d="M680,480 C680,400 600,350 560,265" fill="none" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow-flow)" class="arrow-path flow-arrow"/>
+        </g>
+      </svg>
+
+      <div class="overlay-container">
+        <div id="overlay-device" class="overlay-panel" data-overlay="device" aria-hidden="true">
+          <div class="overlay-header">
+            <button type="button" class="overlay-drag-handle" aria-label="Drag Input Event Path panel">Input Event Path</button>
+            <div class="overlay-actions">
+              <button type="button" class="overlay-action-btn" data-overlay-action="detach">Detach</button>
+              <button type="button" class="overlay-action-btn" data-overlay-action="reset">Reset</button>
+            </div>
+          </div>
+          <div class="overlay-body">
+            <div class="overlay-diagram">
+              <div class="event-path">
+                <span class="event-node" data-device-node="click">Mouse Click</span>
+                <span class="event-arrow">-></span>
+                <span class="event-node" data-device-node="usb">USB Signal</span>
+                <span class="event-arrow">-></span>
+                <span class="event-node" data-device-node="driver">Device Driver</span>
+                <span class="event-arrow">-></span>
+                <span class="event-node" data-device-node="interrupt">OS Interrupt</span>
+                <span class="event-arrow">-></span>
+                <span class="event-node" data-device-node="dispatch">App Event</span>
+              </div>
+            </div>
+            <div class="overlay-helper">
+              <div class="overlay-stepper" id="steps-device"></div>
+              <div class="overlay-step-detail">
+                <div class="overlay-step-title" id="device-step-title"></div>
+                <p class="overlay-step-summary" id="device-step-summary"></p>
+                <div class="overlay-track-list" id="device-step-tracks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-file" class="overlay-panel" data-overlay="file" aria-hidden="true">
+          <div class="overlay-header">
+            <button type="button" class="overlay-drag-handle" aria-label="Drag File Location panel">File Location</button>
+            <div class="overlay-actions">
+              <button type="button" class="overlay-action-btn" data-overlay-action="detach">Detach</button>
+              <button type="button" class="overlay-action-btn" data-overlay-action="reset">Reset</button>
+            </div>
+          </div>
+          <div class="overlay-body">
+            <div class="overlay-diagram">
+              <div class="file-tree">
+                <div class="tree-item level-0" data-file-node="root">C:\</div>
+                <div class="tree-item level-1" data-file-node="program-files">Program Files\</div>
+                <div class="tree-item level-2" data-file-node="google">Google\</div>
+                <div class="tree-item level-3" data-file-node="chrome">Chrome\</div>
+                <div class="tree-item level-4" data-file-node="application">Application\</div>
+                <div class="tree-item level-5 highlight-file" data-file-node="exe">chrome.exe</div>
+              </div>
+            </div>
+            <div class="overlay-helper">
+              <div class="overlay-stepper" id="steps-file"></div>
+              <div class="overlay-step-detail">
+                <div class="overlay-step-title" id="file-step-title"></div>
+                <p class="overlay-step-summary" id="file-step-summary"></p>
+                <div class="overlay-track-list" id="file-step-tracks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-memory" class="overlay-panel" data-overlay="memory" aria-hidden="true">
+          <div class="overlay-header">
+            <button type="button" class="overlay-drag-handle" aria-label="Drag Memory Translation Walkthrough panel">Memory Translation Walkthrough</button>
+            <div class="overlay-actions">
+              <button type="button" class="overlay-action-btn" data-overlay-action="detach">Detach</button>
+              <button type="button" class="overlay-action-btn" data-overlay-action="reset">Reset</button>
+            </div>
+          </div>
+          <div class="overlay-body">
+            <div class="overlay-diagram">
+              <div class="memory-flow">
+                <div class="mem-block">SSD<br><small>chrome.exe pages</small></div>
+                <span class="mem-arrow">-></span>
+                <div class="mem-block">RAM<br><small>mapped frames</small></div>
+              </div>
+
+              <div class="memory-address-card">
+                <div class="memory-address-heading">Example address inside Chrome</div>
+                <div class="memory-address-value">VA <code>0x00403A2C</code></div>
+                <div class="memory-address-breakdown">
+                  <span class="addr-part"><strong>Virtual page</strong><code>0x00403</code></span>
+                  <span class="addr-part"><strong>Offset</strong><code>0xA2C</code></span>
+                </div>
+              </div>
+
+              <div class="memory-toggle" role="group" aria-label="Memory translation scenario">
+                <button type="button" class="memory-scenario-btn active" data-memory-scenario="hit">TLB Hit</button>
+                <button type="button" class="memory-scenario-btn" data-memory-scenario="miss">TLB Miss + Page Fault</button>
+                <button type="button" class="memory-scenario-btn" id="memory-play-sequence">Animate Walkthrough</button>
+              </div>
+
+              <div class="translation-visual">
+                <div class="translation-column">
+                  <div class="translation-title">Chrome Virtual Memory</div>
+                  <div class="translation-stack">
+                    <div class="translation-box dim">Page <code>0x00401</code></div>
+                    <div class="translation-box dim">Page <code>0x00402</code></div>
+                    <div class="translation-box active-box" id="memory-virtual-page-box">Page <code>0x00403</code><small>contains VA <code>0x00403A2C</code></small></div>
+                    <div class="translation-box dim">Page <code>0x00404</code></div>
+                  </div>
+                </div>
+
+                <div class="translation-column">
+                  <div class="translation-title">MMU Lookup</div>
+                  <div class="translation-route">
+                    <div class="route-step" data-route-step="split">1. Split VA into page and offset</div>
+                    <div class="route-step" data-route-step="tlb">2. Check TLB for page <code>0x00403</code></div>
+                    <div class="route-step" data-route-step="pt">3. Read page table entry if needed</div>
+                    <div class="route-step" data-route-step="pf">4. Trigger OS page-fault handler on miss</div>
+                    <div class="route-step" data-route-step="retry">5. Retry after OS updates mapping</div>
+                    <div class="route-step" data-route-step="ready">6. Produce physical address <code>0x1C7A2C</code></div>
+                  </div>
+                </div>
+
+                <div class="translation-column">
+                  <div class="translation-title">RAM / Physical Memory</div>
+                  <div class="translation-stack">
+                    <div class="translation-box dim">Frame <code>0x08A</code></div>
+                    <div class="translation-box active-box" id="memory-physical-frame-box">Frame <code>0x1C7</code><small>physical fetch address <code>0x1C7A2C</code></small></div>
+                    <div class="translation-box dim">Frame <code>0x241</code></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="translation-sequence">
+                <div class="sequence-pill active-sequence-step" data-sequence-step="0">Split VA</div>
+                <div class="sequence-pill" data-sequence-step="1">Check TLB</div>
+                <div class="sequence-pill" data-sequence-step="2">Translate / Fault</div>
+                <div class="sequence-pill" data-sequence-step="3">Fetch Ready</div>
+              </div>
+              <div class="memory-sequence-controls">
+                <button type="button" class="memory-sequence-btn" id="memory-prev-step">Back</button>
+                <button type="button" class="memory-sequence-btn" id="memory-pause-sequence">Pause</button>
+                <button type="button" class="memory-sequence-btn" id="memory-next-step">Next</button>
+              </div>
+
+              <div class="translation-ledger">
+                <div class="ledger-card">
+                  <div class="ledger-title">TLB</div>
+                  <div class="ledger-line" id="tlb-status-line">TLB hit: page <code>0x00403</code> is cached, so the MMU can map it immediately.</div>
+                </div>
+                <div class="ledger-card">
+                  <div class="ledger-title">Page Table / OS</div>
+                  <div class="ledger-line" id="page-table-status-line">Page table confirms that virtual page <code>0x00403</code> lives in frame <code>0x1C7</code>.</div>
+                </div>
+                <div class="ledger-card">
+                  <div class="ledger-title">CPU Fetch Target</div>
+                  <div class="ledger-line" id="physical-address-line">Physical address used for fetch: <code>0x1C7A2C</code>.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="overlay-helper">
+              <div class="overlay-stepper" id="steps-memory"></div>
+              <div class="overlay-step-detail">
+                <div class="overlay-step-title" id="memory-step-title"></div>
+                <p class="overlay-step-summary" id="memory-step-summary"></p>
+                <div class="overlay-track-list" id="memory-step-tracks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-process" class="overlay-panel" data-overlay="process" aria-hidden="true">
+          <div class="overlay-header">
+            <button type="button" class="overlay-drag-handle" aria-label="Drag Process State Diagram panel">Process State Diagram</button>
+            <div class="overlay-actions">
+              <button type="button" class="overlay-action-btn" data-overlay-action="detach">Detach</button>
+              <button type="button" class="overlay-action-btn" data-overlay-action="reset">Reset</button>
+            </div>
+          </div>
+          <div class="overlay-body">
+            <div class="overlay-diagram">
+              <div class="state-diagram">
+                <span class="state-node" data-process-state="new">New</span>
+                <span class="state-arrow">-></span>
+                <span class="state-node" data-process-state="ready">Ready</span>
+                <span class="state-arrow">-></span>
+                <span class="state-node active-state" data-process-state="running">Running</span>
+              </div>
+            </div>
+            <div class="overlay-helper">
+              <div class="overlay-stepper" id="steps-process"></div>
+              <div class="overlay-step-detail">
+                <div class="overlay-step-title" id="process-step-title"></div>
+                <p class="overlay-step-summary" id="process-step-summary"></p>
+                <div class="overlay-track-list" id="process-step-tracks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-processor" class="overlay-panel" data-overlay="processor" aria-hidden="true">
+          <div class="overlay-header">
+            <button type="button" class="overlay-drag-handle" aria-label="Drag CPU Execution Loop panel">CPU Execution Loop</button>
+            <div class="overlay-actions">
+              <button type="button" class="overlay-action-btn" data-overlay-action="detach">Detach</button>
+              <button type="button" class="overlay-action-btn" data-overlay-action="reset">Reset</button>
+            </div>
+          </div>
+          <div class="overlay-body">
+            <div class="overlay-diagram">
+              <div class="cpu-closeup">
+                <div class="cpu-die">
+                  <div class="cpu-die-block" data-cpu-block="control">Control Unit</div>
+                  <div class="cpu-die-block" data-cpu-block="l1i">L1 I-Cache</div>
+                  <div class="cpu-die-block" data-cpu-block="registers">Registers</div>
+                  <div class="cpu-die-block" data-cpu-block="decode">Decode / Dispatch</div>
+                  <div class="cpu-die-block" data-cpu-block="alu">ALU</div>
+                  <div class="cpu-die-block" data-cpu-block="lsu">LSU</div>
+                  <div class="cpu-die-block" data-cpu-block="l1d">L1 D-Cache</div>
+                  <div class="cpu-die-block" data-cpu-block="retire">Writeback / Retire</div>
+                </div>
+                <div class="cpu-closeup-note" id="cpu-closeup-note">The translated physical address enters fetch through the instruction cache and control path.</div>
+              </div>
+
+              <div class="processor-trace">
+                <div class="trace-row" id="trace-row-pc">
+                  <span class="trace-label">PC</span>
+                  <code id="processor-pc">0x00403A2C</code>
+                  <span class="trace-note">current virtual address inside Chrome</span>
+                </div>
+                <div class="trace-row" id="trace-row-physical">
+                  <span class="trace-label">MMU output</span>
+                  <code id="processor-physical">0x1C7A2C</code>
+                  <span class="trace-note">physical fetch location in RAM</span>
+                </div>
+                <div class="trace-row" id="trace-row-ir">
+                  <span class="trace-label">IR</span>
+                  <code id="processor-ir">MOV R1, [TAB_PTR]</code>
+                  <span class="trace-note">instruction currently inside the CPU</span>
+                </div>
+              </div>
+
+              <div class="pipeline">
+                <span class="pipe-stage" data-pipeline-stage="fetch">Fetch</span>
+                <span class="pipe-sep">-></span>
+                <span class="pipe-stage" data-pipeline-stage="decode">Decode</span>
+                <span class="pipe-sep">-></span>
+                <span class="pipe-stage" data-pipeline-stage="execute">Execute</span>
+                <span class="pipe-sep">-></span>
+                <span class="pipe-stage" data-pipeline-stage="memory">Memory</span>
+                <span class="pipe-sep">-></span>
+                <span class="pipe-stage" data-pipeline-stage="writeback">Writeback</span>
+              </div>
+            </div>
+
+            <div class="overlay-helper">
+              <div class="overlay-stepper" id="steps-processor"></div>
+              <div class="overlay-step-detail">
+                <div class="overlay-step-title" id="processor-step-title"></div>
+                <p class="overlay-step-summary" id="processor-step-summary"></p>
+                <div class="overlay-track-list" id="processor-step-tracks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="explanation-section">
+      <div id="panel-overview" class="explanation-panel active" role="tabpanel" aria-labelledby="tab-overview">
+        <h2>Overview</h2>
+        <p>When you double-click the Chrome icon, <strong>five OS subsystems</strong> work together to launch the browser. Each subsystem handles a specific responsibility - from detecting your mouse click to executing Chrome's code on the CPU.</p>
+        <p>Click each tab above to explore what each subsystem does in this process.</p>
+      </div>
+
+      <div id="panel-device" class="explanation-panel" role="tabpanel" aria-labelledby="tab-device" hidden>
+        <h2 style="color: #F59E0B;">Device Manager</h2>
+        <p>The <strong style="color: #F59E0B;">Device Manager</strong> detects your mouse click as an electrical signal. It uses the <strong>device driver</strong> to translate this interrupt into an OS event.</p>
+        <p>Use the helper steps in the overlay to see where the signal is at each stage.</p>
+      </div>
+
+      <div id="panel-file" class="explanation-panel" role="tabpanel" aria-labelledby="tab-file" hidden>
+        <h2 style="color: #10B981;">File Manager</h2>
+        <p>The <strong style="color: #10B981;">File Manager</strong> locates <code>chrome.exe</code> on disk, checks metadata, and hands the executable to the loader.</p>
+        <p>The overlay steps show the path walk, metadata lookup, and loader handoff.</p>
+      </div>
+
+      <div id="panel-memory" class="explanation-panel" role="tabpanel" aria-labelledby="tab-memory" hidden>
+        <h2 style="color: #3B82F6;">Memory Manager</h2>
+        <p>The <strong style="color: #3B82F6;">Memory Manager</strong> gives Chrome its own virtual address space. A virtual address is split into a page number and an offset, and the offset stays unchanged during translation.</p>
+        <p>The helper steps and walkthrough show the TLB hit path and the miss/page-fault path.</p>
+      </div>
+
+      <div id="panel-process" class="explanation-panel" role="tabpanel" aria-labelledby="tab-process" hidden>
+        <h2 style="color: #8B5CF6;">Process Manager</h2>
+        <p>The <strong style="color: #8B5CF6;">Process Manager</strong> creates the Chrome process, places it in the ready queue, and hands it to the scheduler.</p>
+        <p>The helper steps make the process state changes explicit.</p>
+      </div>
+
+      <div id="panel-processor" class="explanation-panel" role="tabpanel" aria-labelledby="tab-processor" hidden>
+        <h2 style="color: #EF4444;">Processor (CPU)</h2>
+        <p>The <strong style="color: #EF4444;">Processor</strong> takes the translated physical address and runs the fetch-decode-execute loop. The helper steps show which CPU components are involved at each stage.</p>
+        <p>The CPU close-up and tracked values make the current PC, physical address, and instruction visible.</p>
+      </div>
+
+      <div id="panel-flow" class="explanation-panel" role="tabpanel" aria-labelledby="tab-flow" hidden>
+        <h2 style="color: #14B8A6;">Full Flow</h2>
+        <p>Watch the complete sequence of events as all five subsystems cooperate to open Chrome. Use <strong>Simplified</strong> for the big picture and <strong>Detailed</strong> for the subsystem-by-subsystem internals.</p>
+        <div class="flow-mode-switch" role="group" aria-label="Full flow mode">
+          <button id="flow-mode-simple" class="flow-mode-btn active" type="button">Simplified Flow</button>
+          <button id="flow-mode-detailed" class="flow-mode-btn" type="button">Detailed Flow</button>
+        </div>
+        <div class="flow-memory-switch" role="group" aria-label="Memory path for full flow">
+          <span class="flow-memory-label">Memory Path</span>
+          <button id="flow-memory-hit" class="flow-memory-btn" type="button">TLB Hit</button>
+          <button id="flow-memory-miss" class="flow-memory-btn" type="button">TLB Miss</button>
+          <span id="flow-memory-status" class="flow-memory-status">Choose a memory path before pressing Play.</span>
+        </div>
+        <div class="flow-speed-switch" role="group" aria-label="Full flow playback speed">
+          <span class="flow-speed-label">Speed</span>
+          <button id="flow-speed-slow" class="flow-speed-btn active" type="button">Slow</button>
+          <button id="flow-speed-normal" class="flow-speed-btn" type="button">Normal</button>
+          <button id="flow-speed-fast" class="flow-speed-btn" type="button">Fast</button>
+          <span id="flow-speed-status" class="flow-speed-status">Current speed: Slow</span>
+        </div>
+        <div class="flow-controls">
+          <button id="flow-prev" class="flow-btn" aria-label="Previous step">Back</button>
+          <button id="flow-play" class="flow-btn" aria-label="Play animation">Play</button>
+          <button id="flow-pause" class="flow-btn" aria-label="Pause animation">Pause</button>
+          <button id="flow-next" class="flow-btn" aria-label="Next step">Next</button>
+          <button id="flow-reset" class="flow-btn" aria-label="Reset animation">Reset</button>
+        </div>
+        <div class="flow-progress">
+          <div class="flow-steps" id="flow-steps"></div>
+        </div>
+        <div class="flow-guide">
+          <div class="flow-guide-head">
+            <span class="flow-guide-counter" id="flow-step-counter">Step 0 of 0</span>
+            <span class="flow-guide-label">Current Subsystem</span>
+            <span class="flow-guide-badge" id="flow-subsystem-badge">Waiting</span>
+          </div>
+          <div class="flow-guide-grid">
+            <div class="flow-guide-card">
+              <div class="flow-guide-title">What To Watch</div>
+              <p id="flow-watch" class="flow-guide-text">Press Play to start the walkthrough.</p>
+            </div>
+            <div class="flow-guide-card">
+              <div class="flow-guide-title">Tracked Value</div>
+              <p id="flow-tracked" class="flow-guide-text">No active value yet.</p>
+            </div>
+            <div class="flow-guide-card">
+              <div class="flow-guide-title">Kid Helper</div>
+              <p id="flow-kid" class="flow-guide-text">We are waiting to start.</p>
+            </div>
+            <div class="flow-guide-card">
+              <div class="flow-guide-title">Current Focus</div>
+              <p id="flow-focus" class="flow-guide-text">Nothing highlighted yet.</p>
+            </div>
+          </div>
+        </div>
+        <p id="flow-description" class="flow-desc">Press Play to start the animation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>PElec3 - Operating Systems Teaching Aid</p>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/overlays.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

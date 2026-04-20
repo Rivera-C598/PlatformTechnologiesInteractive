@@ -1,0 +1,124 @@
+/* === Keyframe Animations === */
+
+/* Arrow draw-in effect */
+@keyframes arrow-draw {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Pulse highlight */
+@keyframes pulse-highlight {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.03);
+  }
+}
+
+/* Fade in up */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Click ring pulse */
+@keyframes click-pulse {
+  0%, 100% {
+    r: 16;
+    opacity: 1;
+  }
+  50% {
+    r: 22;
+    opacity: 0.4;
+  }
+}
+
+/* Pipeline cycle - moves highlight across stages */
+@keyframes pipeline-cycle {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Data flow along path */
+@keyframes flow-pulse {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes memory-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(59, 130, 246, 0);
+  }
+}
+
+/* === Applied Animations === */
+
+/* Arrow draw on tab activation */
+body:not(.tab-active-overview) .arrow-group[style*="opacity: 1"] .arrow-path,
+body.tab-active-device #arrows-device .arrow-path,
+body.tab-active-file #arrows-file .arrow-path,
+body.tab-active-memory #arrows-memory .arrow-path,
+body.tab-active-process #arrows-process .arrow-path,
+body.tab-active-processor #arrows-processor .arrow-path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: arrow-draw 0.8s ease forwards;
+}
+
+/* Click ring animation on device tab */
+body.tab-active-device .click-ring,
+body.tab-active-flow .click-ring {
+  animation: click-pulse 1.5s ease-in-out infinite;
+}
+
+/* Explanation panels animate in */
+.explanation-panel.active {
+  animation: fade-in-up 0.3s ease;
+}
+
+/* Flow arrows: staggered draw */
+body.tab-active-flow .flow-arrow {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+}
+
+body.tab-active-flow .flow-arrow.animate-in {
+  animation: arrow-draw 0.6s ease forwards;
+}
+
+/* Pipeline animation for processor overlay */
+.pipeline .pipe-stage.active-pipe {
+  animation: pulse-highlight 1s ease-in-out infinite;
+}
+
+.cpu-die-block.active-block {
+  animation: pulse-highlight 1s ease-in-out infinite;
+}
+
+/* Bus line animation */
+body.tab-active-memory .bus-ssd-ram,
+body.tab-active-processor .bus-ram-cpu {
+  stroke-dasharray: 6 3;
+  animation: flow-pulse 0.5s linear infinite;
+}
+
+/* Overlay panel entrance */
+.overlay-panel.visible {
+  animation: fade-in-up 0.4s ease;
+}

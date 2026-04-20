@@ -1,0 +1,202 @@
+/* === SVG Base Styles === */
+.monitor-frame {
+  fill: #334155;
+  stroke: #475569;
+  stroke-width: 2;
+}
+
+.monitor-screen {
+  fill: #1e293b;
+  stroke: none;
+}
+
+.monitor-stand {
+  fill: #475569;
+}
+
+.monitor-base {
+  fill: #475569;
+}
+
+.icon-label {
+  font-size: 11px;
+  fill: var(--text-secondary);
+  font-family: inherit;
+}
+
+.desktop-icon {
+  cursor: pointer;
+}
+
+.desktop-icon-hitbox {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+}
+
+.desktop-icon:hover .desktop-icon-hitbox,
+.desktop-icon:focus .desktop-icon-hitbox,
+.desktop-icon:focus-visible .desktop-icon-hitbox {
+  fill: rgba(255, 255, 255, 0.1);
+  stroke: var(--color-flow);
+}
+
+.browser-text {
+  font-size: 14px;
+  fill: var(--text-secondary);
+  font-family: inherit;
+}
+
+.case-frame {
+  fill: #1e293b;
+  stroke: #475569;
+  stroke-width: 2;
+}
+
+.case-label {
+  font-size: 13px;
+  fill: var(--text-secondary);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.component-ssd {
+  fill: #064e3b;
+  stroke: #10B981;
+  stroke-width: 2;
+}
+
+.component-ram {
+  fill: #1e3a5f;
+  stroke: #3B82F6;
+  stroke-width: 2;
+}
+
+.component-cpu {
+  fill: #451a1a;
+  stroke: #EF4444;
+  stroke-width: 2;
+}
+
+.component-label {
+  font-size: 14px;
+  fill: var(--text-primary);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.component-sublabel {
+  font-size: 10px;
+  fill: var(--text-secondary);
+  font-family: inherit;
+}
+
+.os-box {
+  fill: #1a1a2e;
+  stroke: #6366f1;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 2;
+}
+
+.os-label {
+  font-size: 13px;
+  fill: var(--text-primary);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.os-sub {
+  font-size: 9px;
+  fill: var(--text-secondary);
+  font-family: inherit;
+}
+
+/* === SVG Element Transitions === */
+#scene g,
+#scene rect,
+#scene circle,
+#scene ellipse,
+#scene path,
+#scene text {
+  transition: opacity 0.4s ease;
+}
+
+/* === Arrow Groups: hidden by default === */
+.arrow-group {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* === Fading Logic: CSS-driven via body class === */
+
+/* Device Manager active */
+body.tab-active-device [data-subsystem]:not([data-subsystem~="device"]) {
+  opacity: 0.15;
+}
+body.tab-active-device #arrows-device {
+  opacity: 1;
+}
+
+/* File Manager active */
+body.tab-active-file [data-subsystem]:not([data-subsystem~="file"]) {
+  opacity: 0.15;
+}
+body.tab-active-file #arrows-file {
+  opacity: 1;
+}
+
+/* Memory Manager active */
+body.tab-active-memory [data-subsystem]:not([data-subsystem~="memory"]) {
+  opacity: 0.15;
+}
+body.tab-active-memory #arrows-memory {
+  opacity: 1;
+}
+
+/* Process Manager active */
+body.tab-active-process [data-subsystem]:not([data-subsystem~="process"]) {
+  opacity: 0.15;
+}
+body.tab-active-process #arrows-process {
+  opacity: 1;
+}
+
+/* Processor active */
+body.tab-active-processor [data-subsystem]:not([data-subsystem~="processor"]) {
+  opacity: 0.15;
+}
+body.tab-active-processor #arrows-processor {
+  opacity: 1;
+}
+
+/* Full Flow active */
+body.tab-active-flow [data-subsystem]:not([data-subsystem~="flow"]) {
+  opacity: 0.15;
+}
+body.tab-active-flow #arrows-flow {
+  opacity: 1;
+}
+
+/* Overview: everything visible */
+body.tab-active-overview [data-subsystem] {
+  opacity: 1;
+}
+
+/* Highlighted elements get slight glow */
+body:not(.tab-active-overview) [data-subsystem] {
+  filter: none;
+}
+
+/* Click ring only shows on device/flow tabs */
+#click-ring {
+  opacity: 0;
+}
+body.tab-active-device #click-ring,
+body.tab-active-flow #click-ring {
+  opacity: 1;
+}
+
+.overlay-scene-focus {
+  filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.55));
+  opacity: 1 !important;
+}
